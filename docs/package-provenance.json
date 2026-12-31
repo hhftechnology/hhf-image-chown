@@ -1,0 +1,17 @@
+[
+  {
+    "name": "busybox",
+    "version": "1.38.0-r9",
+    "license": "GPL-2.0-only",
+    "origin": "busybox",
+    "url": "https://busybox.net/",
+    "commit": "670c4c332e98ff2e88db95867c088c82161d1cf5"
+  }, {
+    "name": "musl",
+    "version": "1.2.6-r7",
+    "license": "MIT",
+    "origin": "musl",
+    "url": "https://musl.libc.org/",
+    "commit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac"
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "central_commit": "538034e82b3e8ef486140c2fd46c5cf7c486e347",
+  "staged_recipe_metadata_sha256": "6028ed4dc954d7473b7fb3aa683e9bc156b1f5192308b509da85ecc1c349b101",
+  "recipe_payload_sha256": {
+    "Dockerfile": "410e9f83bc61aab34e7f8eeb78d098490dcbd48c9f10458c934425836abfcd08",
+    "docs/package-provenance.json": "659984c3785bf161f1fbf844711b7845db99ceb14c485a3b876c3bf406d0c4cb",
+    "tests/smoke.sh": "4442977c887794501cadc5a299ff17e37f3137d658409cdcd722db09a032f4d3"
+  },
+  "copied_payload_sha256": {
+    "Dockerfile": "410e9f83bc61aab34e7f8eeb78d098490dcbd48c9f10458c934425836abfcd08",
+    "docs/package-provenance.json": "659984c3785bf161f1fbf844711b7845db99ceb14c485a3b876c3bf406d0c4cb",
+    "tests/smoke.sh": "4442977c887794501cadc5a299ff17e37f3137d658409cdcd722db09a032f4d3"
+  },
+  "normalized": [
+    "recipe.json CRLF to LF; all catalogued recipe payload bytes unchanged"
+  ],
+  "copied_recipe_metadata_sha256": "38d7c065a67450bb12184f623cd4a0387cff4ce805285fefb77d09c8b7d00c9e",
+  "publishable": false
+}

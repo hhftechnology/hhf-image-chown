@@ -1,0 +1,3 @@
+# Third-party notices
+
+Official base alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e, packaging source https://github.com/alpinelinux/docker-alpine at 147b9428e1d7883705f06daa898840309583b54e. BusyBox 1.38.0-r9 GPL-2.0-only, musl 1.2.6-r7 MIT; exact installed versions verified from official OCI image. No upstream recipe source copied. The exact GPLv2 corresponding source, including Alpine modifications and build scripts, and MIT notices must be made available before binary distribution. HOLD: exact BusyBox/apk-tools GPLv2 and musl MIT component source/notices; Alpine package redistribution and namespace checks remain required.

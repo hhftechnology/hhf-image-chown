@@ -1,0 +1,51 @@
+{
+  "slug": "chown",
+  "variant": "default",
+  "target": "",
+  "source_image": "docker.io/library/alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e",
+  "source_index_digest": "sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e",
+  "source_amd64_manifest": "sha256:4982316723c1242097cdb63f1362899011d8f95168da8a619a774453b7d9e1c1",
+  "source_revision": "147b9428e1d7883705f06daa898840309583b54e",
+  "source_url": "https://github.com/alpinelinux/docker-alpine",
+  "upstream_version": "1.38.0-r9",
+  "license": "BusyBox 1.38.0-r9 GPL-2.0-only, musl 1.2.6-r7 MIT; exact installed versions verified from official OCI image.",
+  "release_status": "HOLD: exact BusyBox/apk-tools GPLv2 and musl MIT component source/notices; Alpine package redistribution and namespace checks remain required.",
+  "platforms_defined": [
+    "linux/amd64",
+    "linux/arm64"
+  ],
+  "platforms_tested": [
+    "linux/amd64"
+  ],
+  "test": "tests/smoke.sh",
+  "image_tag": "hhf-factory-batch3/chown:local-20261231",
+  "status": "LOCAL_SMOKE_PASS",
+  "source_arm64_manifest": "sha256:b5ac4df5e99669dffdfe70f57cf3002dc86c84de66424814811c8c035428ed4a",
+  "source_artifact_type": "official OCI index (base-derived, no full distribution source rebuild)",
+  "source_archive_sha256": null,
+  "dependencies": [],
+  "recipe_implementation_license": "HHF independently authored recipe; owner-selected publication license pending",
+  "publication_approved": false,
+  "release_gates": [
+    "Native ARM64 absent",
+    "Exact digest security scan+SBOM+attestation absent",
+    "Complete source redistribution obligations and required notices/copyright unverified",
+    "Public and private registry collision/permissions final check absent",
+    "Owner publication approval absent"
+  ],
+  "policy_sources": [
+    "https://busybox.net/license.html"
+  ],
+  "tested_image_id": "sha256:e9c30b960544ace375b0cfc0dcfe0fed1c02625c475344e744d0f5e44b126004",
+  "tested_image_architecture": "amd64",
+  "tested_image_user": "1000:1000",
+  "tested_image_size_bytes": 941940,
+  "native_build_exit": 0,
+  "native_smoke_exit": 0,
+  "evidence": "final-smoke.log",
+  "files_sha256": {
+    "Dockerfile": "410e9f83bc61aab34e7f8eeb78d098490dcbd48c9f10458c934425836abfcd08",
+    "docs/package-provenance.json": "659984c3785bf161f1fbf844711b7845db99ceb14c485a3b876c3bf406d0c4cb",
+    "tests/smoke.sh": "4442977c887794501cadc5a299ff17e37f3137d658409cdcd722db09a032f4d3"
+  }
+}
