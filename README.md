@@ -8,13 +8,13 @@ Scratch\-based one\-shot ownership utility derived from an exact official Alpine
 **Source recipe only. No published HHF image is claimed by this documentation.**
 
 Test results below apply only to the reviewed recipe commit, not to a later build or release.
-Reviewed recipe: [`56aca42de2d94e2b3658a110624be80e68e515d2`](https://github.com/hhftechnology/hhf-image-chown/tree/56aca42de2d94e2b3658a110624be80e68e515d2).
+Reviewed recipe: [`96a8029436f73915098b093bcfba03a41133cbad`](https://github.com/hhftechnology/hhf-image-chown/tree/96a8029436f73915098b093bcfba03a41133cbad).
 
 ## Provenance and license
 
-- Official source: <https://github.com/alpinelinux/docker-alpine>
+- Upstream source repository: <https://github.com/alpinelinux/docker-alpine>
 - Source revision: `147b9428e1d7883705f06daa898840309583b54e`
-- Source digest: `sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e`
+- Base image OCI digest: `sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e`
 - Build foundation: official\-base\-derived
 - License and redistribution: HHF independently authored recipe; publication license selection pending\. BusyBox 1\.38\.0\-r9 GPL\-2\.0\-only, musl 1\.2\.6\-r7 MIT; exact installed versions verified from official OCI image\. BusyBox exact GPLv2 Alpine corresponding source, patches, build scripts/config and musl MIT notices required\. Known BusyBox vulnerability remains independent hold; scratch image package metadata may be incomplete, so absence of scanner findings never clears this requirement\.
 - Retain all applicable copyright, license and notice files. Public recipe source does not itself authorize binary redistribution.
@@ -27,19 +27,27 @@ Reviewed recipe: [`56aca42de2d94e2b3658a110624be80e68e515d2`](https://github.com
 
 ## Local build and test
 
-Use a native machine matching the selected platform and check out the exact reviewed recipe commit above. These commands build/test a local candidate; they do not publish it.
+Use a native machine matching the selected platform. Keep this documentation checkout (including any generated Compose file) and create a separate worktree at the exact reviewed recipe commit. These commands build/test a local candidate; they do not publish it.
+
+```sh
+git worktree add --detach ../hhf-image-chown-reviewed 96a8029436f73915098b093bcfba03a41133cbad
+```
 
 **default:**
 
 ```sh
-docker build -f Dockerfile -t hhf-local/chown:candidate .
-sh tests/smoke.sh hhf-local/chown:candidate
+(
+  cd ../hhf-image-chown-reviewed
+  docker build -f Dockerfile -t hhf-local/chown:candidate .
+  sh tests/smoke.sh hhf-local/chown:candidate
+)
 ```
 
 ## Verification evidence
 
-- **PASS** — Staged native AMD64 runtime smoke: Exact staged Dockerfile and smoke script passed locally on Linux AMD64: unprivileged ownership change refused; explicit root plus only CHOWN capability changed one disposable named\-volume file; verified final ownership\. Hosted acceptance pending\.
-- **PENDING** — Hosted native runtime and exact\-image security scan: No current hosted receipt yet; image publication remains held on licensing, native proof, strict scans, signing and registry gates\.
+- **PASS** — [Hosted exact native runtime smoke](https://github.com/hhftechnology/hhf-image-chown/actions/runs/52935429537): Exact recipe 96a8029436f73915098b093bcfba03a41133cbad, 31 December 2026; Both native runs verified unprivileged ownership change refused; explicit root with only CHOWN capability changed one disposable named\-volume file and verified final ownership\.
+- **HOLD** — [Exact\-image security gate](https://github.com/hhftechnology/hhf-image-chown/actions/runs/52935429537): Exact recipe 96a8029436f73915098b093bcfba03a41133cbad, 31 December 2026; Both exact\-image scans failed 4 High/1 Medium each: CVE\-2026\-157324, \-38753, \-38754, \-38755\. Scratch SBOM identified one BusyBox binary 1\.38\.0 with no package revision/musl; official Alpine fixes for three require exact evidence, but \-157324 unresolved\. No suppression\.
+- **HOLD** — Source and release gate: No source archive checksum or independent source build is asserted; base OCI digest and exact source revision are provenance references\. Corresponding source, recipe licensing, notices and all publication gates remain unverified\.
 
 ## Runtime interface
 
